@@ -124,7 +124,7 @@ def start_or_resume_rat_attempt(user, document_id):
 
         if active:
             if now >= active.deadline_at:
-                return_finalize_locked(active, expired=True)
+                return _finalize_locked(active, expired=True)
             else:
                 return active
 

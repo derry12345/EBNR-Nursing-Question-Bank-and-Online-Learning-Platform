@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | EBNR Question Bank</title>
+    <meta name="description" content="Sign in to your EBNR Question Bank account and continue your nursing learning journey.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101a36;
+            --blue: #4361ee;
+            --blue-dark: #3049ce;
+            --blue-pale: #edf1ff;
+            --text: #17213a;
+            --muted: #737e95;
+            --border: #e2e7f0;
+            --white: #ffffff;
+            --background: #f7f9ff;
+            --danger: #b42318;
+            --danger-bg: #fff1f0;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 0% 0%, #e9eeff 0, transparent 35%),
+                radial-gradient(ellipse at 100% 100%, #eaf3ff 0, transparent 35%),
+                var(--background);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--blue-dark);
+        }
+
+        .topbar {
+            padding: 20px 6%;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--blue);
+            color: white;
+            font-family: "Manrope", sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: 0 7px 18px rgba(67, 97, 238, 0.2);
+        }
+
+        .brand-name {
+            display: block;
+            font-family: "Manrope", sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        main {
+            width: 100%;
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 30px 20px 60px;
+        }
+
+        .login-layout {
+            width: min(100%, 960px);
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            overflow: hidden;
+            border: 1px solid rgba(226, 231, 240, 0.9);
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 25px 80px rgba(16, 26, 54, 0.09);
+        }
+
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 44px 38px;
+            color: white;
+            background:
+                radial-gradient(circle at 90% 8%, rgba(119, 147, 255, 0.32), transparent 30%),
+                linear-gradient(150deg, #111d3d, #263f84);
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -110px;
+            bottom: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(255, 255, 255, 0.035),
+                0 0 0 70px rgba(255, 255, 255, 0.025);
+            pointer-events: none;
+        }
+
+        .welcome-content,
+        .welcome-bottom {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.19);
+            border-radius: 100px;
+            color: #e0e7ff;
+            background: rgba(255, 255, 255, 0.07);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .welcome-badge span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #7ee7b4;
+        }
+
+        .welcome-panel h1 {
+            margin: 27px 0 18px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(29px, 3.3vw, 41px);
+            line-height: 1.2;
+            letter-spacing: -1.6px;
+        }
+
+        .welcome-panel h1 em {
+            color: #a9baff;
+            font-style: normal;
+        }
+
+        .welcome-description {
+            margin-bottom: 28px;
+            color: #d2dcf7;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .benefit-list {
+            display: grid;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .benefit-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #edf1ff;
+            font-size: 12px;
+        }
+
+        .check {
+            display: grid;
+            place-items: center;
+            width: 23px;
+            height: 23px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            color: #b4ffda;
+            background: rgba(126, 231, 180, 0.13);
+            font-weight: 800;
+        }
+
+        .welcome-bottom {
+            margin-top: 48px;
+            color: #bac7e9;
+            font-size: 11px;
+        }
+
+        .form-panel {
+            padding: 47px 43px;
+        }
+
+        .form-heading {
+            margin-bottom: 29px;
+        }
+
+        .form-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 21px;
+            border-radius: 14px;
+            background: var(--blue-pale);
+            color: var(--blue);
+            font-size: 23px;
+        }
+
+        .form-heading h2 {
+            margin: 0 0 9px;
+            font-family: "Manrope", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Django form fields */
+
+        form p {
+            margin: 0 0 19px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            color: #303b55;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="password"],
+        form input[type="number"],
+        form input[type="tel"] {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1px solid #dfe4ef;
+            border-radius: 10px;
+            outline: none;
+            color: var(--text);
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        form input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.10);
+        }
+
+        form input::placeholder {
+            color: #a0a8b9;
+        }
+
+        .helptext {
+            display: block;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .errorlist {
+            margin: 7px 0 0;
+            padding-left: 17px;
+            color: var(--danger);
+            font-size: 12px;
+        }
+
+        .form-errors {
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border: 1px solid #ffd4cf;
+            border-radius: 10px;
+            color: var(--danger);
+            background: var(--danger-bg);
+            font-size: 12px;
+        }
+
+        .form-errors ul {
+            margin: 5px 0 0;
+            padding-left: 18px;
+        }
+
+        .form-errors p {
+            margin: 0;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 10px;
+            color: white;
+            background: var(--blue);
+            box-shadow: 0 7px 18px rgba(67, 97, 238, 0.2);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background: var(--blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .account-prompt {
+            margin: 24px 0 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .account-prompt a {
+            font-weight: 700;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 24px 0;
+            color: #9aa3b5;
+            font-size: 10px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .back-home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #68738b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            color: var(--blue);
+        }
+
+        .page-footer {
+            padding: 18px 20px 24px;
+            text-align: center;
+            color: #8791a6;
+            font-size: 11px;
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                padding: 17px 20px;
+            }
+
+            main {
+                padding: 18px 16px 40px;
+            }
+
+            .login-layout {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+                border-radius: 19px;
+            }
+
+            .welcome-panel {
+                padding: 30px 27px;
+            }
+
+            .welcome-panel h1 {
+                max-width: 420px;
+                margin-top: 20px;
+                font-size: 32px;
+            }
+
+            .welcome-description {
+                margin-bottom: 20px;
+            }
+
+            .benefit-list {
+                gap: 10px;
+            }
+
+            .welcome-bottom {
+                margin-top: 25px;
+            }
+
+            .form-panel {
+                padding: 32px 27px;
+            }
+
+            .form-heading {
+                margin-bottom: 24px;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand" aria-label="EBNR homepage">
+        <span class="brand-mark">E</span>
+        <span>
+            <span class="brand-name">EBNR</span>
+            <span class="brand-subtitle">Nursing Question Bank</span>
+        </span>
+    </a>
+</header>
+
+<main>
+    <div class="login-layout">
+
+        <section class="welcome-panel">
+            <div class="welcome-content">
+
+                <div class="welcome-badge">
+                    <span></span>
+                    Your learning journey continues
+                </div>
+
+                <h1>
+                    Welcome back.<br>
+                    Let's keep <em>growing.</em>
+                </h1>
+
+                <p class="welcome-description">
+                    Sign in to return to your nursing studies, practise
+                    questions, and keep building your clinical knowledge
+                    one step at a time.
+                </p>
+
+                <ul class="benefit-list">
+                    <li>
+                        <span class="check">✓</span>
+                        Access your available courses
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Practise nursing questions
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Review answers and explanations
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="welcome-bottom">
+                EBNR Question Bank · Learn. Practice. Improve.
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-heading">
+                <div class="form-icon" aria-hidden="true">↗</div>
+                <h2>Sign in</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    <strong>We couldn't sign you in.</strong>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% if form.errors and not form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    Please check the details below and try again.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-button">
+                    Sign In <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <p class="account-prompt">
+                Don't have an account?
+                <a href="/signup/">Create an account</a>
+            </p>
+
+            <div class="divider">OR</div>
+
+            <a href="/" class="back-home">
+                <span aria-hidden="true">←</span>
+                Back to homepage
+            </a>
+        </section>
+
+    </div>
+</main>
+
+<footer class="page-footer">
+    © {% now "Y" %} EBNR Question Bank. All rights reserved.
+</footer>
+
+</body>
+</html>

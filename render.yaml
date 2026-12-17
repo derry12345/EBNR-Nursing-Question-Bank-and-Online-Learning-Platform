@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ebnr-question-bank
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.5
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ebnr-database
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: ebnr-question-bank.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://ebnr-question-bank.onrender.com
+
+databases:
+  - name: ebnr-database
+    plan: free
+    databaseName: ebnr
+    user: ebnr
+
+

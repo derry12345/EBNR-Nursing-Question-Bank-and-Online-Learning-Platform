@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAT History | EBNR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px Arial,sans-serif}.wrap{max-width:1000px;margin:35px auto;padding:18px}.hero,.item{background:white;padding:22px;margin:14px 0;border:1px solid #dce4ee;border-radius:12px}.hero{background:#142b4a;color:white}.muted{color:#64748b}.btn{display:inline-block;background:#1764c0;color:white;padding:10px 15px;border-radius:7px;text-decoration:none}
+</style></head><body><main class="wrap"><header class="hero"><h1>RAT Attempt History</h1><p>Review your previous assessment attempts.</p></header>
+{% for attempt in attempts %}
+<section class="item"><h2>{{ attempt.document.title }}</h2>
+<p>Started: {{ attempt.started_at|date:"M j, Y H:i" }}</p>
+<p>Status: {{ attempt.get_status_display|default:attempt.status }}</p>
+{% if attempt.submitted_at %}<p>Score: {{ attempt.score }}/{{ attempt.total_questions }} ? {{ attempt.percentage }}%</p><p>{% if attempt.passed %}Passed{% else %}Not passed{% endif %}</p><a class="btn" href="{% url 'learning:rat_results' attempt.id %}">View results</a>
+{% elif attempt.status == "in_progress" %}<a class="btn" href="{% url 'learning:rat_attempt' attempt.id %}">Resume attempt</a>{% endif %}
+</section>
+{% empty %}<section class="item">You have no RAT attempts yet.</section>{% endfor %}
+<p><a href="{% url 'learning:rat_list' %}">Back to RAT assessments</a></p></main></body></html>

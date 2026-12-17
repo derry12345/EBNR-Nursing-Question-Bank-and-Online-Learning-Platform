@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Courses | EBNR Question Bank</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --text: #182238;
+            --muted: #748099;
+            --primary: #635bff;
+            --primary-dark: #4940e8;
+            --border: #e7eaf2;
+            --navy: #111a30;
+            --teal: #14b8a6;
+            --radius: 20px;
+            --shadow: 0 12px 35px rgba(27, 39, 75, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            padding: 28px 18px;
+            background: var(--navy);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 35px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #8178ff, #5148e8);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font: 800 19px "Manrope", sans-serif;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-subtitle {
+            margin-top: 3px;
+            color: #a8b2ca;
+            font-size: 11px;
+        }
+
+        .nav-label {
+            margin: 12px 12px 12px;
+            color: #8793ad;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin: 3px 0;
+            border-radius: 12px;
+            color: #bdc6d9;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #202b45;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(100deg, #635bff, #5148e8);
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 91, 255, 0.25);
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .help-card {
+            padding: 17px;
+            border: 1px solid #303b54;
+            border-radius: 15px;
+            background: #19243b;
+        }
+
+        .help-card strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .help-card p {
+            margin: 0 0 12px;
+            color: #aab5ca;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .help-card a {
+            color: #a9a3ff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .main {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .topbar {
+            min-height: 83px;
+            padding: 18px 38px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb strong {
+            color: var(--text);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e8e7ff;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .user-label {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px 38px 55px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 39px;
+            border-radius: 25px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(139, 132, 255, .55), transparent 27%),
+                linear-gradient(120deg, #211d55, #5146d8 65%, #766cff);
+            color: white;
+            box-shadow: 0 18px 38px rgba(75, 64, 220, 0.19);
+        }
+
+        .hero::after {
+            content: "✚";
+            position: absolute;
+            right: 7%;
+            top: 2px;
+            color: rgba(255, 255, 255, 0.11);
+            font-size: 155px;
+            font-weight: 800;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e4e1ff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 600px;
+            margin: 19px 0 12px;
+            font: 800 clamp(27px, 3.4vw, 41px)/1.2 "Manrope", sans-serif;
+            letter-spacing: -1.6px;
+        }
+
+        .hero p {
+            max-width: 580px;
+            margin: 0;
+            color: #e0defe;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 17px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: transform .2s, background .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-white {
+            background: white;
+            color: #3730a3;
+        }
+
+        .button-glass {
+            border: 1px solid rgba(255, 255, 255, .35);
+            background: rgba(255, 255, 255, .09);
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin: 25px 0 38px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: var(--surface);
+            box-shadow: 0 5px 18px rgba(27, 39, 75, 0.025);
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: #eeedff;
+            font-size: 21px;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: #e1faf4;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #fff0dc;
+        }
+
+        .stat-value {
+            font: 800 24px "Manrope", sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 0 19px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font: 800 22px "Manrope", sans-serif;
+            letter-spacing: -0.8px;
+        }
+
+        .section-heading p {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .text-link {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .featured-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 38px;
+        }
+
+        .featured-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            border: 1px solid #d9e9e8;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #ffffff, #f0fbf9);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .featured-card:hover,
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .featured-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 17px;
+        }
+
+        .featured-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: #d8f7ee;
+            font-size: 22px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 100px;
+            background: #d9f8ed;
+            color: #087e68;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .featured-card h3 {
+            margin: 0 0 8px;
+            font: 800 17px "Manrope", sans-serif;
+            letter-spacing: -.4px;
+        }
+
+        .featured-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .featured-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 17px 0;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .featured-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            color: #087e68;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .course-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .course-cover {
+            min-height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px;
+            background: linear-gradient(135deg, #e9e7ff, #d9d6ff);
+        }
+
+        .course-card:nth-child(3n + 2) .course-cover {
+            background: linear-gradient(135deg, #dcf9ef, #c5f0e5);
+        }
+
+        .course-card:nth-child(3n) .course-cover {
+            background: linear-gradient(135deg, #fff0dc, #ffe1bb);
+        }
+
+        .course-symbol {
+            font-size: 42px;
+            line-height: 1;
+        }
+
+        .course-number {
+            color: rgba(32, 38, 76, .45);
+            font: 800 27px "Manrope", sans-serif;
+        }
+
+        .course-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 21px;
+        }
+
+        .course-tag {
+            align-self: flex-start;
+            margin-bottom: 12px;
+            padding: 6px 9px;
+            border-radius: 7px;
+            background: #f0efff;
+            color: #5951d9;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .course-body h3 {
+            margin: 0 0 9px;
+            font: 800 16px/1.5 "Manrope", sans-serif;
+            overflow-wrap: anywhere;
+        }
+
+        .course-description {
+            flex: 1;
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin: 19px 0;
+            color: #738097;
+            font-size: 11px;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .course-footer span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .course-button {
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .course-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 40px 22px;
+            border: 1px dashed #cbd2e1;
+            border-radius: var(--radius);
+            background: white;
+            text-align: center;
+        }
+
+        .empty-icon {
+            margin-bottom: 12px;
+            font-size: 36px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 8px;
+            font: 800 17px "Manrope", sans-serif;
+        }
+
+        .empty-state p {
+            max-width: 430px;
+            margin: 0 auto 17px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            padding-top: 27px;
+            margin-top: 42px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 1150px) {
+            .sidebar {
+                width: 215px;
+            }
+
+            .content {
+                padding: 27px 25px 45px;
+            }
+
+            .topbar {
+                padding: 18px 25px;
+            }
+
+            .course-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 0 5px 15px;
+            }
+
+            .nav-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                gap: 7px;
+                overflow-x: auto;
+                padding-bottom: 3px;
+            }
+
+            .nav-link {
+                flex-shrink: 0;
+                margin: 0;
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .nav-icon {
+                font-size: 14px;
+            }
+
+            .topbar {
+                min-height: 65px;
+                padding: 13px 18px;
+            }
+
+            .content {
+                padding: 22px 16px 35px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero::after {
+                right: -12px;
+                font-size: 110px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin: 17px 0 30px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .featured-list,
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .section-heading h2 {
+                font-size: 19px;
+            }
+
+            .user-label,
+            .user-role {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'dashboard' %}">
+            <div class="brand-icon">E</div>
+            <div>
+                <div class="brand-name">EBNR</div>
+                <div class="brand-subtitle">Question Bank</div>
+            </div>
+        </a>
+
+        <div class="nav-label">Learning workspace</div>
+
+        <nav>
+            <a class="nav-link" href="{% url 'dashboard' %}">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a class="nav-link active" href="{% url 'learning:course_list' %}">
+                <span class="nav-icon">▤</span>
+                View Courses
+            </a>
+
+            <a class="nav-link" href="{% url 'learning:course_list' %}#case-studies">
+                <span class="nav-icon">✎</span>
+                Practice Questions
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>Keep learning</strong>
+                <p>Build your nursing knowledge one topic and practice session at a time.</p>
+                <a href="{% url 'learning:course_list' %}">Explore learning materials →</a>
+            </div>
+
+            <a class="nav-link" href="{% url 'logout' %}" style="margin-top:16px;">
+                <span class="nav-icon">↪</span>
+                Log out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="breadcrumb">
+                Learning workspace &nbsp; / &nbsp; <strong>View Courses</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="avatar">
+                    {{ user.first_name|default:user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <div class="user-label">
+                        {{ user.first_name|default:user.username }}
+                    </div>
+                    <div class="user-role">Student workspace</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <section class="hero">
+                <div class="eyebrow">✦ Your learning space</div>
+
+                <h1>Learn smarter.<br>Practice with confidence.</h1>
+
+                <p>
+                    Explore your nursing courses, study lesson content,
+                    and strengthen your knowledge with practice questions
+                    from your EBNR Question Bank.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-white" href="#all-courses">
+                        Explore courses <span>→</span>
+                    </a>
+
+                    <a class="button button-glass" href="#case-studies">
+                        Open case studies <span>↗</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div>
+                        <div class="stat-value">{{ courses|length }}</div>
+                        <div class="stat-label">Available courses</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🗂️</div>
+                    <div>
+                        <div class="stat-value">{{ total_chapters|default_if_none:0 }}</div>
+                        <div class="stat-label">Chapters in your library</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✍️</div>
+                    <div>
+                        <div class="stat-value">
+                            {% if featured_chapters %}
+                                {{ featured_chapters|length }}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </div>
+                        <div class="stat-label">Integumentary chapters found</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="case-studies">
+                <div class="section-heading">
+                    <div>
+                        <h2>Continue your case studies</h2>
+                        <p>Quick access to your Integumentary practice material.</p>
+                    </div>
+                </div>
+
+                <div class="featured-list">
+                    {% for chapter in featured_chapters %}
+                        <article class="featured-card">
+                            <div class="featured-top">
+                                <div class="featured-icon">🩺</div>
+                                <div>
+                                    <span class="pill">Nursing practice</span>
+                                </div>
+                            </div>
+
+                            <h3>{{ chapter.title }}</h3>
+
+                            <p>
+                                Course: {{ chapter.course.name }}.
+                                Open this chapter to work through its available
+                                practice questions and check your answers.
+                            </p>
+
+                            <div class="featured-meta">
+                                <span>📚 {{ chapter.course.name }}</span>
+                                <span>✍️ {{ chapter.question_count }} questions</span>
+                            </div>
+
+                            <a class="featured-action"
+                               href="{% url 'learning:chapter_practice' chapter.id %}">
+                                Open practice questions <span>→</span>
+                            </a>
+                        </article>
+                    {% empty %}
+                        <article class="featured-card">
+                            <div class="featured-top">
+                                <div class="featured-icon">🩺</div>
+                                <div>
+                                    <span class="pill">Case study access</span>
+                                </div>
+                            </div>
+
+                            <h3>Integumentary Case Studies Q1–50</h3>
+
+                            <p>
+                                Your case-study work is part of the EBNR learning
+                                workflow. Choose the relevant course below to
+                                locate its chapter and open the practice questions.
+                                A direct link will appear here once a chapter with
+                                “Integumentary” in its title exists in the database.
+                            </p>
+
+                            <a class="featured-action"
+                               href="{% url 'learning:course_list' %}#all-courses">
+                                Browse courses <span>→</span>
+                            </a>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="all-courses">
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore your courses</h2>
+                        <p>Choose a course to view its chapters and learning materials.</p>
+                    </div>
+                    <span class="text-link">{{ courses|length }} courses</span>
+                </div>
+
+                <div class="course-grid">
+                    {% for course in courses %}
+                        <article class="course-card">
+                            <div class="course-cover">
+                                <div class="course-symbol">
+                                    {% cycle "🩺" "📖" "🧬" "🧠" "🩹" "🔬" %}
+                                </div>
+                                <div class="course-number">
+                                    {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                                </div>
+                            </div>
+
+                            <div class="course-body">
+                                <span class="course-tag">Nursing education</span>
+
+                                <h3>{{ course.name }}</h3>
+
+                                <p class="course-description">
+                                    {{ course.description|default:"Explore the chapters, lessons, and practice questions available in this course."|truncatewords:24 }}
+                                </p>
+
+                                <div class="course-meta">
+                                    <span>🗂️ {{ course.chapter_count }} chapters</span>
+                                    <span>✍️ {{ course.question_count }} questions</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <span>Learn at your pace</span>
+
+                                    <a class="course-button"
+                                       href="{% url 'learning:course_detail' course.id %}">
+                                        View course →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    {% empty %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📚</div>
+                            <h3>Your course library is getting ready</h3>
+                            <p>
+                                No courses are currently available in the database.
+                                Once a course is added through the Django admin,
+                                it will automatically appear here.
+                            </p>
+                            <a class="button button-white"
+                               style="background:#635bff;color:white;"
+                               href="{% url 'dashboard' %}">
+                                Return to dashboard
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <footer class="footer">
+                EBNR Question Bank · Nursing knowledge, practice and progress.
+            </footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>

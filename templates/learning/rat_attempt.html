@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAT Examination | EBNR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px Arial,sans-serif}.wrap{max-width:1050px;margin:25px auto;padding:15px}.bar{position:sticky;top:0;background:#142b4a;color:white;padding:16px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;z-index:2}.clock{font-size:22px;font-weight:bold}.question{background:white;padding:24px;margin:18px 0;border:1px solid #dce4ee;border-radius:12px}.case{background:#f1f5f9;padding:14px;border-radius:8px;white-space:pre-wrap;margin:14px 0}.option{display:block;padding:12px;margin:8px 0;border:1px solid #dce4ee;border-radius:8px;cursor:pointer}.option input{margin-right:10px}.option:has(input:checked){background:#eaf3ff;border-color:#4b91df}.muted{color:#64748b}.btn{padding:12px 20px;border:0;border-radius:7px;background:#1764c0;color:white;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.5}.status{font-size:13px;color:#64748b}.danger{color:#fecaca}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}select{padding:10px;border:1px solid #cbd5e1;border-radius:7px;width:100%}
+</style></head><body><main class="wrap">
+<header class="bar"><div><strong>EBNR ? RAT</strong><div class="danger">Do not close this page before submitting.</div></div><div>Time remaining<br><span id="clock" class="clock">--:--:--</span></div></header>
+<p class="status">Answers are saved automatically as you work. No correctness feedback is shown during this assessment.</p>
+<form id="csrf-holder">{% csrf_token %}</form>
+<div id="questions"></div>
+<div style="background:white;padding:20px;border-radius:10px"><p id="save-status" class="status">Preparing your assessment?</p><button id="submit-btn" class="btn" type="button">Submit RAT</button></div>
+</main>
+{{ questions|json_script:"rat-questions" }}
+<script>
+const data=JSON.parse(document.getElementById("rat-questions").textContent);
+const saveUrl="{% url 'learning:rat_save_answer' attempt.id %}";
+const submitUrl="{% url 'learning:rat_submit' attempt.id %}";
+const resultUrl="{% url 'learning:rat_results' attempt.id %}";
+const csrf=document.querySelector("[name=csrfmiddlewaretoken]").value;
+let remaining={{ remaining_seconds|default:0 }};
+let saving=0, expired=false;
+const root=document.getElementById("questions");
+const status=document.getElementById("save-status");
+function el(tag,attrs={},text=""){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;return n;}
+function optionList(q,group,multiple,selected,filter=()=>true){
+ return q.options.filter(filter).map(o=>{const label=el("label",{class:"option"});const input=el("input",{type:multiple?"checkbox":"radio",name:group,value:o.label});if((selected||[]).includes(o.label))input.checked=true;input.addEventListener("change",()=>saveQuestion(q));label.append(input,document.createTextNode(o.label+". "+o.text));return label;});
+}
+function build(q){
+ const section=el("section",{class:"question","data-id":q.id});
+ section.append(el("h2",{},`Question ${q.number} ? ${q.question_type.replace("_"," ").toUpperCase()}`));
+ if(q.case_context)section.append(el("div",{class:"case"},q.case_context));
+ section.append(el("p",{},q.prompt));
+ const a=q.saved_answer||{};
+ if(q.question_type==="mcq"){
+   if(q.mcq_parts && q.mcq_parts.length){
+     q.mcq_parts.forEach((part,index)=>{
+       section.append(el("h3",{},`Part ${index+1}: ${part}`));
+       optionList(q,"q"+q.id+"_part_"+part,false,
+         (a.parts && a.parts[part]!==undefined)?[a.parts[part]]:[]
+       ).forEach(x=>section.append(x));
+     });
+   }else{
+     optionList(q,"q"+q.id,!!q.mcq_multiple,a.selected||[]).forEach(x=>section.append(x));
+   }
+ }else if(q.question_type==="sata"){
+   optionList(q,"q"+q.id,true,a.selected||[]).forEach(x=>section.append(x));
+ }else if(q.question_type==="drag_drop"){
+   section.append(el("p",{},"Assign an order number to each item in the sequence. Leave unused items blank."));
+   const grid=el("div",{class:"grid"});
+   q.options.forEach(o=>{
+     const cell=el("div");
+     cell.append(el("strong",{},o.label+". "+o.text));
+     const s=el("select",{"data-rank-for":o.label});
+     s.append(el("option",{value:""},"Not selected"));
+     for(let i=1;i<=q.options.length;i++)s.append(el("option",{value:String(i)},String(i)));
+     const savedIndex=(a.order||[]).indexOf(o.label);
+     if(savedIndex>=0)s.value=String(savedIndex+1);
+     s.addEventListener("change",()=>{
+       const used=[...section.querySelectorAll("[data-rank-for]")]
+         .filter(x=>x!==s&&x.value).map(x=>x.value);
+       if(s.value&&used.includes(s.value)){
+         s.value="";
+         status.textContent="Each order number can only be used once.";
+       }
+       saveQuestion(q);
+     });
+     cell.append(s);
+     grid.append(cell);
+   });
+   section.append(grid);
+ }else if(q.question_type==="matrix"){
+   const choices=q.matrix_categories||["early","late"];
+   const grid=el("div",{class:"grid"});
+   q.options.forEach(o=>{
+     const cell=el("div");
+     cell.append(el("strong",{},o.label+". "+o.text));
+     const s=el("select",{"data-row":o.label});
+     s.append(el("option",{value:""},"Choose category"));
+     choices.forEach(c=>s.append(el("option",{value:c},c)));
+     s.value=(a.rows||{})[o.label]||"";
+     s.addEventListener("change",()=>saveQuestion(q));
+     cell.append(s);
+     grid.append(cell);
+   });
+   section.append(grid);
+ }else if(q.question_type==="bow_tie"){
+   const groups=[["condition","Condition",o=>/^\d+$/.test(o.label),false],["actions","Actions",o=>/^[A-E]$/.test(o.label),true],["parameters","Parameters",o=>/^[a-e]$/.test(o.label),true]];
+   groups.forEach(([key,title,filter,multi])=>{section.append(el("h3",{},title));optionList(q,"q"+q.id+"_"+key,multi,multi?(a[key]||[]):(a[key]?[a[key]]:[]),filter).forEach(x=>section.append(x));});
+ }
+ root.append(section);
+}
+function answerFor(q){
+ const section=root.querySelector(`[data-id="${q.id}"]`);
+ if(q.question_type==="mcq"){
+   if(q.mcq_parts&&q.mcq_parts.length){
+     const parts={};
+     q.mcq_parts.forEach(part=>{
+       const selected=section.querySelector(`input[name="q${q.id}_part_${part}"]:checked`);
+       if(selected)parts[part]=selected.value;
+     });
+     return {parts};
+   }
+   return {selected:[...section.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked')].map(x=>x.value)};
+ }
+ if(q.question_type==="sata")return {selected:[...section.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value)};
+ if(q.question_type==="drag_drop"){
+   const ranked=[...section.querySelectorAll("[data-rank-for]")]
+     .filter(x=>x.value)
+     .map(x=>({label:x.dataset.rankFor,rank:Number(x.value)}))
+     .sort((a,b)=>a.rank-b.rank);
+   return {order:ranked.map(x=>x.label)};
+ }
+ if(q.question_type==="matrix"){const rows={};section.querySelectorAll("[data-row]").forEach(x=>{if(x.value)rows[x.dataset.row]=x.value;});return {rows};}
+ if(q.question_type==="bow_tie"){const selected=(key)=>[...section.querySelectorAll(`input[name="q${q.id}_${key}"]:checked`)].map(x=>x.value);return {condition:selected("condition")[0]||"",actions:selected("actions"),parameters:selected("parameters")};}
+ return {};
+}
+const saveQueues=new Map();
+
+function saveQuestion(q){
+ if(expired)return Promise.resolve();
+
+ const key=String(q.id);
+ const previous=saveQueues.get(key)||Promise.resolve();
+
+ saving++;
+ status.textContent="Saving?";
+
+ const queued=previous.catch(()=>{}).then(async()=>{
+   if(expired)return;
+
+   const payload={question_id:q.id,answer_data:answerFor(q)};
+
+   try{
+     const r=await fetch(saveUrl,{
+       method:"POST",
+       headers:{"Content-Type":"application/json","X-CSRFToken":csrf},
+       body:JSON.stringify(payload)
+     });
+     const d=await r.json();
+
+     if(d.expired){
+       expired=true;
+       location.href=d.redirect;
+       return;
+     }
+
+     if(!r.ok)throw new Error(d.error||"Save failed");
+
+     if(saving===1)status.textContent="All changes saved.";
+     else status.textContent="Saving remaining changes?";
+   }catch(e){
+     status.textContent="Save problem: "+e.message+" ? please check your connection.";
+   }
+ });
+
+ const tracked=queued.finally(()=>{
+   saving--;
+   if(saveQueues.get(key)===tracked)saveQueues.delete(key);
+ });
+
+ saveQueues.set(key,tracked);
+ return tracked;
+}
+data.forEach(build);
+function submit(){if(expired)return;if(saving){status.textContent="Waiting for answers to save?";setTimeout(submit,500);return;}if(!confirm("Submit your RAT now? You cannot change answers after submission."))return;expired=true;document.getElementById("submit-btn").disabled=true;const f=el("form",{method:"post",action:submitUrl});f.append(el("input",{type:"hidden",name:"csrfmiddlewaretoken",value:csrf}));document.body.append(f);f.submit();}
+document.getElementById("submit-btn").addEventListener("click",submit);
+function tick(){const h=Math.floor(remaining/3600),m=Math.floor(remaining%3600/60),s=remaining%60;document.getElementById("clock").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");if(remaining<=0){expired=true;status.textContent="Time expired. Submitting your assessment?";const f=el("form",{method:"post",action:submitUrl});f.append(el("input",{type:"hidden",name:"csrfmiddlewaretoken",value:csrf}));document.body.append(f);f.submit();return;}remaining--;setTimeout(tick,1000);}
+tick();
+</script></body></html>

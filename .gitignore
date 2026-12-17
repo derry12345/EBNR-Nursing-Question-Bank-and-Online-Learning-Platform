@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+db.sqlite3
+db.sqlite3-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.bak
+*.backup_*
+
+# User uploads and private source documents
+media/
+quiz/
+RAT/
+*.docx
+*.pdf
+
+# Runtime and generated files
+logs/
+staticfiles/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local inspection and audit artifacts
+.rat_inspection.txt
+*_audit.txt
+inspect_*.py
+audit_import.py
+
+# Editor and operating system files
+.vscode/
+.idea/
+
+# Large local video files
+Vids/
+
+staging_content.json
+
+db.sqlite3.*
+*.sqlite3.*
+
+# Historical code backups
+*.before_*
+*.backup*
+*.bak
+
+# Temporary inspection and notes
+learning/management/commands/*.txt

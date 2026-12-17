@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ chapter.title }} | EBNR Question Bank</title>
+
+    <style>
+        :root {
+            --primary: #166534;
+            --primary-dark: #14532d;
+            --background: #f4f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #dbe3ed;
+            --success-bg: #ecfdf3;
+            --success: #166534;
+            --error-bg: #fff1f2;
+            --error: #9f1239;
+            --warning-bg: #fff7ed;
+            --warning: #9a3412;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+        }
+
+        .topbar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .top-link {
+            color: var(--muted);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1400px, 92%);
+            margin: 32px auto 50px;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            margin: 0 0 5px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.3;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(24px, 3vw, 34px);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        h3 {
+            font-size: 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .progress-card,
+        .panel,
+        .status-card,
+        .completion-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .progress-card {
+            margin-bottom: 22px;
+            padding: 18px 22px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            overflow: hidden;
+            background: #e7edf4;
+            border-radius: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.2s ease;
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 26px;
+        }
+
+        .panel-label {
+            margin: 0 0 6px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            margin: 0 0 22px;
+            font-size: 17px;
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        .answer-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .answer-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            cursor: pointer;
+            transition: border-color 0.15s ease,
+                        background 0.15s ease;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            background: #f7fcf8;
+        }
+
+        .answer-option input {
+            margin-top: 5px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .answer-option input:disabled {
+            cursor: not-allowed;
+        }
+
+        .answer-option:has(input:checked) {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .answer-option:has(input:disabled) {
+            cursor: default;
+        }
+
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .field-control {
+            width: 100%;
+            padding: 12px;
+            color: var(--text);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        .field-control:disabled {
+            background: #f1f5f9;
+        }
+
+        .review-placeholder {
+            padding: 20px;
+            color: var(--muted);
+            background: #f8fafc;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+        }
+
+        .review-result {
+            margin-bottom: 18px;
+            padding: 16px;
+            border-radius: 11px;
+            font-weight: 700;
+        }
+
+        .review-result.correct {
+            color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .review-result.incorrect {
+            color: var(--error);
+            background: var(--error-bg);
+        }
+
+        .review-section {
+            margin-top: 20px;
+        }
+
+        .review-section h3 {
+            margin: 0 0 8px;
+        }
+
+        .correct-answer {
+            padding: 13px 15px;
+            color: var(--success);
+            background: var(--success-bg);
+            border-left: 4px solid #22c55e;
+            border-radius: 6px;
+        }
+
+        .answer-review-item {
+            margin: 8px 0;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .answer-review-item.correct-row {
+            background: var(--success-bg);
+        }
+
+        .answer-review-item.wrong-row {
+            background: var(--error-bg);
+        }
+
+        .explanation {
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .session-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            padding: 18px 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .control-left,
+        .control-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 43px;
+            padding: 10px 17px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            color: white;
+            background: var(--primary);
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .button-secondary {
+            color: var(--text);
+            background: white;
+            border-color: var(--border);
+        }
+
+        .button-secondary:hover {
+            background: #f8fafc;
+        }
+
+        .button-warning {
+            color: var(--warning);
+            background: var(--warning-bg);
+            border-color: #fed7aa;
+        }
+
+        .button-danger {
+            color: var(--error);
+            background: white;
+            border-color: #fecdd3;
+        }
+
+        .button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .status-card,
+        .completion-card {
+            max-width: 680px;
+            margin: 35px auto;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .status-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 12px;
+            color: var(--primary);
+            background: #dcfce7;
+            border-radius: 50%;
+            font-size: 28px;
+        }
+
+        .status-card p,
+        .completion-card p {
+            color: var(--muted);
+        }
+
+        .score-number {
+            margin: 18px 0;
+            color: var(--primary);
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 21px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .topbar {
+                padding: 14px 3%;
+            }
+
+            .session-controls {
+                align-items: stretch;
+                padding: 14px;
+            }
+
+            .control-left,
+            .control-right {
+                width: 100%;
+            }
+
+            .control-left .button,
+            .control-right .button {
+                flex: 1;
+            }
+
+            .status-card,
+            .completion-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="{% url 'learning:course_list' %}">
+            EBNR Question Bank
+        </a>
+        <a class="top-link" href="{% url 'learning:course_list' %}">
+            Back to Courses
+        </a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-heading">
+        <p class="eyebrow">{% if category == 'cat' %}Continuous Assessment Test (C.A.T){% elif category == 'rat' %}Random Assessment Test (R.A.T){% else %}Practice Questions{% endif %}</p>
+        <h1>{{ chapter.title }}</h1>
+        <p class="muted">
+            Answer each question, review the feedback, and continue at your pace.
+        </p>
+    </div>
+
+    {% if not total_questions %}
+        <div class="empty-state">
+            <h2>No questions available yet</h2>
+            <p class="muted">
+                This chapter does not have any questions available in this assessment category yet.
+            </p>
+            <a class="button button-primary"
+               href="{% url 'learning:course_list' %}">
+                Return to Courses
+            </a>
+        </div>
+
+    {% elif paused %}
+        <section class="status-card">
+            <div class="status-icon">Ⅱ</div>
+            <h2>Practice Paused</h2>
+            <p>
+                Your current question and progress are saved.
+                Resume when you're ready.
+            </p>
+            <p>
+                Question {{ question_number }} of {{ total_questions }}
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button class="button button-primary"
+                        type="submit" name="action" value="resume">
+                    Resume Practice
+                </button>
+            </form>
+        </section>
+
+    {% elif suspended %}
+        <section class="status-card">
+            <div class="status-icon">Ⅱ</div>
+            <h2>Session Suspended</h2>
+            <p>
+                Your current question, answers, and score have been saved
+                for this browser session.
+            </p>
+            <p>
+                Resume at question {{ question_number }} of {{ total_questions }}.
+            </p>
+
+            <div class="control-left" style="justify-content:center;">
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-primary"
+                            type="submit" name="action" value="resume">
+                        Resume Session
+                    </button>
+                </form>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-secondary"
+                            type="submit" name="action" value="restart">
+                        Start Again
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    {% elif completed %}
+        <section class="completion-card">
+            <div class="status-icon">✓</div>
+            {% if category == 'cat' %}
+            <h2>CAT Completed!</h2>
+            {% else %}
+            <h2>Practice Completed!</h2>
+            {% endif %}
+            <p>{% if timed_out %}Time expired. Your CAT has been automatically closed.{% else %}You have reached the end of this assessment.{% endif %}</p>
+
+            <div class="score-number">
+                {{ score }} / {{ total_marked }}
+            </div>
+
+            <p>
+                Correct answers out of questions that could be marked.
+            </p>
+            <p>
+                Questions in this session: {{ total_questions }}
+            </p>
+
+            <div class="control-left" style="justify-content:center;">
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-primary"
+                            type="submit" name="action" value="restart">
+                        Practise Again
+                    </button>
+                </form>
+
+                <a class="button button-secondary"
+                   href="{% url 'learning:course_detail' chapter.course_id %}">
+                    Return to Course
+                </a>
+            </div>
+        </section>
+
+    {% else %}
+        <section class="progress-card">
+            <div class="progress-meta">
+                <strong>
+                    Question {{ question_number }} of {{ total_questions }}
+                </strong>
+                <span class="muted">
+                    {{ score }} correct so far
+                </span>
+                {% if category == "cat" and cat_deadline %}
+                <strong id="cat-timer" aria-live="polite">Time remaining: --:--</strong>
+                {% endif %}
+            </div>
+
+            <div class="progress-track"
+                 role="progressbar"
+                 aria-valuemin="0"
+                 aria-valuemax="{{ total_questions }}"
+                 aria-valuenow="{{ question_number }}">
+                <div class="progress-fill"
+                     style="width: {% widthratio question_number total_questions 100 %}%;">
+                </div>
+            </div>
+        </section>
+
+        <div class="practice-grid">
+            <!-- LEFT: QUESTION AND ANSWERS -->
+            <section class="panel">
+                <p class="panel-label">Your question</p>
+                <h2>Question {{ question_number }}</h2>
+
+                <div class="question-text">
+                    {{ result.question.question_text|linebreaksbr }}
+                </div>
+
+                {% if result.answers %}
+                    <form method="post" id="answer-form">
+                        {% csrf_token %}
+
+                        <div class="answer-list">
+                            {% for answer in result.answers %}
+                                <label class="answer-option">
+                                    <input
+                                        type="{% if result.multiple_correct %}checkbox{% else %}radio{% endif %}"
+                                        name="question_{{ result.question.id }}"
+                                        value="{{ answer.id }}"
+                                        {% if answer.id|stringformat:"s" in result.selected_ids %}checked{% endif %}
+                                        {% if submitted %}disabled{% endif %}
+                                    >
+                                    <span>{{ answer.answer_text|linebreaksbr }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+
+                        {% if not submitted %}
+                            <div style="margin-top:22px;">
+                                <button class="button button-primary"
+                                        type="submit"
+                                        name="action"
+                                        value="submit">
+                                    Submit Answer
+                                </button>
+                            </div>
+                        {% endif %}
+                    </form>
+
+                {% elif result.matrix_rows %}
+                    <form method="post" id="answer-form">
+                        {% csrf_token %}
+
+                        {% for row in result.matrix_rows %}
+                            <div class="field-group">
+                                <label for="matrix_{{ result.question.id }}_{{ forloop.counter0 }}">
+                                    {{ row.label }}
+                                </label>
+
+                                {% if row.options %}
+                                    <select class="field-control"
+                                            id="matrix_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                            name="matrix_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                            {% if submitted %}disabled{% endif %}>
+                                        <option value="">Choose an answer</option>
+                                        {% for option in row.options %}
+                                            <option value="{{ option }}"
+                                                {% if submitted and option == row.selected %}selected{% endif %}>
+                                                {{ option }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                {% else %}
+                                    <input class="field-control"
+                                           id="matrix_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                           name="matrix_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                           value="{% if submitted %}{{ row.selected }}{% endif %}"
+                                           {% if submitted %}disabled{% endif %}
+                                           placeholder="Enter your answer">
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        {% if not submitted %}
+                            <button class="button button-primary"
+                                    type="submit" name="action" value="submit">
+                                Submit Answer
+                            </button>
+                        {% endif %}
+                    </form>
+
+                {% elif result.dropdown_fields %}
+                    <form method="post" id="answer-form">
+                        {% csrf_token %}
+
+                        {% for field in result.dropdown_fields %}
+                            <div class="field-group">
+                                <label for="dropdown_{{ result.question.id }}_{{ forloop.counter0 }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {% if field.options %}
+                                    <select class="field-control"
+                                            id="dropdown_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                            name="dropdown_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                            {% if submitted %}disabled{% endif %}>
+                                        <option value="">Choose an answer</option>
+                                        {% for option in field.options %}
+                                            <option value="{{ option }}"
+                                                {% if field.selected == option %}selected{% endif %}>
+                                                {{ option }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                {% else %}
+                                    <input class="field-control"
+                                           id="dropdown_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                           name="dropdown_{{ result.question.id }}_{{ forloop.counter0 }}"
+                                           value="{% if submitted %}{{ field.selected }}{% endif %}"
+                                           {% if submitted %}disabled{% endif %}
+                                           placeholder="Enter your answer">
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        {% if not submitted %}
+                            <button class="button button-primary"
+                                    type="submit" name="action" value="submit">
+                                Submit Answer
+                            </button>
+                        {% endif %}
+                    </form>
+
+                {% else %}
+                    <div class="review-placeholder">
+                        <strong>Answer options unavailable</strong>
+                        <p>
+                            This question has no recognized answer choices
+                            or supported interactive fields.
+                        </p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- RIGHT: REVIEW AND EXPLANATION -->
+            <aside class="panel" id="question-review">
+                <p class="panel-label">Learning review</p>
+                <h2>Question Review &amp; Explanation</h2>
+
+                {% if submitted %}
+                    {% if result.is_markable %}
+                        {% if result.is_correct %}
+                            <div class="review-result correct">
+                                ✓ Correct! Well done.
+                            </div>
+                        {% else %}
+                            <div class="review-result incorrect">
+                                ✕ Not quite. Review the correct answer below.
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="review-result incorrect">
+                            This question could not be automatically marked.
+                        </div>
+                    {% endif %}
+
+                    {% if result.answers %}
+                        <div class="review-section">
+                            <h3>Correct answer{{ result.correct_answers|length|pluralize }}</h3>
+
+                            {% for answer in result.correct_answers %}
+                                <div class="correct-answer">
+                                    {{ answer.answer_text|linebreaksbr }}
+                                </div>
+                            {% empty %}
+                                <p class="muted">
+                                    No correct answer has been configured for this question.
+                                </p>
+                            {% endfor %}
+                        </div>
+
+                        {% if not result.is_correct %}
+                            <div class="review-section">
+                                <h3>Your selection</h3>
+                                {% for answer in result.answers %}
+                                    {% if answer.id|stringformat:"s" in result.selected_ids %}
+                                        <div class="answer-review-item">
+                                            {{ answer.answer_text|linebreaksbr }}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if result.matrix_results %}
+                        <div class="review-section">
+                            <h3>Matrix review</h3>
+                            {% for item in result.matrix_results %}
+                                <div class="answer-review-item {% if item.is_correct %}correct-row{% else %}wrong-row{% endif %}">
+                                    <strong>{{ item.label }}</strong><br>
+                                    Your answer: {{ item.selected|default:"Not answered" }}<br>
+                                    Correct answer: {{ item.correct_answer }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if result.dropdown_results %}
+                        <div class="review-section">
+                            <h3>Answer review</h3>
+                            {% for item in result.dropdown_results %}
+                                <div class="answer-review-item {% if item.is_correct %}correct-row{% else %}wrong-row{% endif %}">
+                                    <strong>{{ item.label }}</strong><br>
+                                    Your answer: {{ item.selected|default:"Not answered" }}<br>
+                                    Correct answer: {{ item.correct_answer }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if result.question.explanation %}
+                        <div class="review-section">
+                            <h3>Explanation &amp; summary notes</h3>
+                            <div class="explanation">
+                                {{ result.question.explanation|linebreaksbr }}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="review-section">
+                            <h3>Explanation &amp; summary notes</h3>
+                            <p class="muted">
+                                No explanation notes have been added for this question yet.
+                            </p>
+                        </div>
+                    {% endif %}
+
+                {% else %}
+                    <div class="review-placeholder">
+                        <strong>Your explanation will appear here.</strong>
+                        <p>
+                            Select your answer on the left and submit it.
+                            After submission, this panel will show your result,
+                            the correct answer, and any available explanation notes.
+                        </p>
+                    </div>
+                {% endif %}
+            </aside>
+        </div>
+
+        <!-- SESSION CONTROLS AT THE BOTTOM -->
+        <div class="session-controls">
+            <div class="control-left">
+                {% if submitted %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button class="button button-primary"
+                                type="submit" name="action" value="next">
+                            {% if question_number == total_questions %}
+                                View Final Score →
+                            {% else %}
+                                Next Question →
+                            {% endif %}
+                        </button>
+                    </form>
+                {% else %}
+                    <button class="button button-primary"
+                            type="button" disabled>
+                        Next Question →
+                    </button>
+                {% endif %}
+            </div>
+
+            <div class="control-right">
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-secondary"
+                            type="submit" name="action" value="pause">
+                        Ⅱ Pause
+                    </button>
+                </form>
+
+                <form method="post"
+                      onsubmit="return confirm('Suspend this session and return to the course page? Your current progress will be saved.');">
+                    {% csrf_token %}
+                    <button class="button button-warning"
+                            type="submit" name="action" value="suspend">
+                        Suspend Session
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% if category == "cat" and cat_deadline and not completed %}
+<script>
+(() => {
+  const deadline = Number("{{ cat_deadline|floatformat:0 }}");
+  const display = document.getElementById("cat-timer");
+  if (!deadline || !display) return;
+  const update = () => {
+    const remaining = Math.max(0, deadline - Math.floor(Date.now() / 1000));
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    display.textContent = `Time remaining: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    if (remaining <= 0) window.location.reload();
+  };
+  update();
+  window.setInterval(update, 1000);
+})();
+</script>
+{% endif %}
+</body>
+</html>

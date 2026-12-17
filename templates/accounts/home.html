@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EBNR | Nursing Question Bank</title>
+    <meta name="description" content="Build your nursing knowledge with EBNR. Practise questions, test your understanding, and prepare for your next examination.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101a36;
+            --navy-light: #1b2b50;
+            --blue: #4361ee;
+            --blue-dark: #3049ce;
+            --blue-pale: #edf1ff;
+            --text: #17213a;
+            --muted: #6e7890;
+            --border: #e7eaf2;
+            --white: #ffffff;
+            --background: #f8faff;
+            --green: #20a779;
+            --radius: 18px;
+            --shadow: 0 18px 55px rgba(26, 43, 83, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--white);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(231, 234, 242, 0.9);
+        }
+
+        .nav-inner {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--blue);
+            border-radius: 13px;
+            font-family: "Manrope", sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.22);
+        }
+
+        .brand-name {
+            font-family: "Manrope", sans-serif;
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 29px;
+        }
+
+        .nav-links > a:not(.button) {
+            color: #566079;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links > a:not(.button):hover {
+            color: var(--blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .login-link {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--navy);
+            cursor: pointer;
+            font-size: 23px;
+        }
+
+        /* Buttons */
+
+        .button {
+            min-height: 47px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: white;
+            background: var(--blue);
+            box-shadow: 0 7px 17px rgba(67, 97, 238, 0.18);
+        }
+
+        .button-primary:hover {
+            background: var(--blue-dark);
+            box-shadow: 0 10px 23px rgba(67, 97, 238, 0.24);
+        }
+
+        .button-outline {
+            background: white;
+            color: var(--navy);
+            border-color: #dce2f0;
+        }
+
+        .button-outline:hover {
+            background: #f7f8ff;
+        }
+
+        .button-white {
+            background: white;
+            color: var(--navy);
+        }
+
+        .button-white:hover {
+            background: #edf1ff;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 83px 0 91px;
+            background:
+                radial-gradient(ellipse at 87% 17%, rgba(104, 131, 255, 0.12), transparent 32%),
+                radial-gradient(ellipse at 4% 88%, rgba(67, 97, 238, 0.07), transparent 31%),
+                #fbfcff;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            align-items: center;
+            gap: 68px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            border: 1px solid #e0e6ff;
+            border-radius: 100px;
+            background: #f0f3ff;
+            color: #4058d5;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            margin: 23px 0 21px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(38px, 4.6vw, 60px);
+            line-height: 1.13;
+            letter-spacing: -2.9px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero-description {
+            max-width: 505px;
+            margin-bottom: 29px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.85;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            color: #737e95;
+            font-size: 12px;
+        }
+
+        .check-icon {
+            display: inline-grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #dcf8eb;
+            color: #16865c;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        /* Hero visual */
+
+        .hero-visual {
+            position: relative;
+            min-width: 0;
+            padding: 14px 0 24px;
+        }
+
+        .visual-glow {
+            position: absolute;
+            inset: 6% -4% 0 4%;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #dfe7ff, #edf4ff);
+            transform: rotate(3deg);
+        }
+
+        .learning-card {
+            position: relative;
+            padding: 25px;
+            border: 1px solid rgba(226, 231, 244, 0.9);
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 25px 75px rgba(31, 48, 92, 0.14);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-heading {
+            font-family: "Manrope", sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .live-pill {
+            padding: 5px 9px;
+            border-radius: 7px;
+            color: #16865c;
+            background: #e7fbf1;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .progress-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        .progress-label strong {
+            color: var(--navy);
+        }
+
+        .progress-label span {
+            color: var(--muted);
+        }
+
+        .progress-track {
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            background: #edf0f7;
+        }
+
+        .progress-fill {
+            width: 72%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #4361ee, #8295ff);
+        }
+
+        .sample-question {
+            padding: 18px;
+            border: 1px solid #e7eaf2;
+            border-radius: 13px;
+            background: #fbfcff;
+        }
+
+        .sample-tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sample-question h3 {
+            margin-bottom: 17px;
+            font-family: "Manrope", sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .sample-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 9px;
+            padding: 10px 12px;
+            border: 1px solid #e5e9f2;
+            border-radius: 9px;
+            background: white;
+            color: #626e85;
+            font-size: 12px;
+        }
+
+        .sample-option.active {
+            border-color: #91a4ff;
+            background: #f0f3ff;
+            color: #3049ce;
+            font-weight: 700;
+        }
+
+        .option-letter {
+            display: grid;
+            place-items: center;
+            width: 23px;
+            height: 23px;
+            border: 1px solid #e2e6ef;
+            border-radius: 7px;
+            background: white;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .sample-option.active .option-letter {
+            border-color: var(--blue);
+            color: white;
+            background: var(--blue);
+        }
+
+        .visual-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 19px;
+        }
+
+        .visual-footer span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .mini-button {
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .floating-note {
+            position: absolute;
+            right: -28px;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 17px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: #e5fbf1;
+            color: #14865c;
+            font-size: 20px;
+        }
+
+        .floating-note strong {
+            display: block;
+            font-family: "Manrope", sans-serif;
+            font-size: 13px;
+        }
+
+        .floating-note small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* Benefits strip */
+
+        .benefits {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 25px 18px;
+            border-right: 1px solid var(--border);
+        }
+
+        .benefit:last-child {
+            border-right: 0;
+        }
+
+        .benefit-icon {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--blue-pale);
+            color: var(--blue);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .benefit strong {
+            display: block;
+            font-family: "Manrope", sans-serif;
+            font-size: 13px;
+        }
+
+        .benefit small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Shared sections */
+
+        .section {
+            padding: 88px 0;
+        }
+
+        .section-heading {
+            max-width: 630px;
+            margin: 0 auto 42px;
+            text-align: center;
+        }
+
+        .section-kicker {
+            margin-bottom: 12px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 13px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(27px, 3.5vw, 38px);
+            line-height: 1.25;
+            letter-spacing: -1.4px;
+        }
+
+        .section-heading p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Features */
+
+        .features-section {
+            background: var(--background);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            transition:
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #ccd6ff;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 21px;
+            border-radius: 14px;
+            background: var(--blue-pale);
+            color: var(--blue);
+            font-size: 22px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-family: "Manrope", sans-serif;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* How it works */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step {
+            position: relative;
+            padding: 25px 22px;
+            text-align: center;
+        }
+
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 20px;
+            border-radius: 17px;
+            background: var(--navy);
+            color: white;
+            font-family: "Manrope", sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .step h3 {
+            margin-bottom: 9px;
+            font-family: "Manrope", sans-serif;
+            font-size: 17px;
+        }
+
+        .step p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Call to action */
+
+        .cta-section {
+            padding: 10px 0 85px;
+        }
+
+        .cta-card {
+            position: relative;
+            overflow: hidden;
+            padding: 53px 32px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 92% 12%, rgba(139, 161, 255, 0.28), transparent 31%),
+                linear-gradient(120deg, #101a36, #243d80);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-card h2 {
+            max-width: 640px;
+            margin: 0 auto 15px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.25;
+            letter-spacing: -1.2px;
+        }
+
+        .cta-card p {
+            max-width: 570px;
+            margin: 0 auto 26px;
+            color: #d0d9f3;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-copy {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: #626e85;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--blue);
+        }
+
+        /* Responsive navigation and layout */
+
+        @media (max-width: 950px) {
+            .nav-links {
+                gap: 17px;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .floating-note {
+                right: -8px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: min(100% - 32px, 560px);
+            }
+
+            .nav-inner {
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: inline-grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 71px;
+                left: 0;
+                right: 0;
+                padding: 20px 24px 24px;
+                border-bottom: 1px solid var(--border);
+                background: white;
+                box-shadow: 0 15px 25px rgba(16, 26, 54, 0.07);
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .nav-links > a:not(.button) {
+                padding: 12px 0;
+            }
+
+            .nav-actions {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 12px;
+            }
+
+            .nav-actions .login-link {
+                padding: 10px 0;
+            }
+
+            .nav-actions .button {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 55px 0 68px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .hero h1 {
+                max-width: 560px;
+                font-size: clamp(38px, 9vw, 55px);
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-visual {
+                width: min(100%, 520px);
+                margin: 0 auto;
+            }
+
+            .floating-note {
+                right: -5px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                padding: 9px 0;
+            }
+
+            .benefit {
+                justify-content: flex-start;
+                border-right: 0;
+                padding: 13px 5px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 30px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .step {
+                padding: 20px 10px;
+            }
+
+            .cta-section {
+                padding-bottom: 60px;
+            }
+
+            .cta-card {
+                padding: 40px 22px;
+                border-radius: 18px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .brand-mark {
+                width: 39px;
+                height: 39px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .learning-card {
+                padding: 17px;
+            }
+
+            .floating-note {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                width: fit-content;
+                max-width: 100%;
+                margin: 12px 0 0 auto;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="/" class="brand" aria-label="EBNR homepage">
+            <span class="brand-mark">E</span>
+            <span>
+                <span class="brand-name">EBNR</span>
+                <span class="brand-subtitle">Nursing Question Bank</span>
+            </span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="main-navigation"
+            onclick="toggleMenu(this)"
+        >
+            ☰
+        </button>
+
+        <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/courses/">Courses</a>
+            <a href="/pricing/">Pricing</a>
+
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="/dashboard/" class="button button-primary">
+                        My Dashboard →
+                    </a>
+                    <a href="/logout/" class="login-link">Logout</a>
+                {% else %}
+                    <a href="/login/" class="login-link">Log in</a>
+                    <a href="/signup/" class="button button-primary">
+                        Get Started →
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    Your nursing learning companion
+                </div>
+
+                <h1>
+                    Learn with purpose.<br>
+                    Practice with <span>confidence.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Strengthen your nursing knowledge, practise clinical
+                    questions, and prepare for examinations with a learning
+                    experience designed to help you grow.
+                </p>
+
+                <div class="hero-actions">
+                    {% if user.is_authenticated %}
+                        <a href="/dashboard/" class="button button-primary">
+                            Continue Learning <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="/courses/" class="button button-outline">
+                            Explore Courses
+                        </a>
+                    {% else %}
+                        <a href="/signup/" class="button button-primary">
+                            Create Your Account <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="/courses/" class="button button-outline">
+                            Explore Courses
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="hero-note">
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span>Learn at your pace. Practise. Track your progress.</span>
+                </div>
+
+            </div>
+
+            <!-- Illustrative learning interface -->
+            <div class="hero-visual" aria-label="Illustration of a nursing practice question">
+                <div class="visual-glow"></div>
+
+                <div class="learning-card">
+
+                    <div class="card-top">
+                        <div class="card-heading">Practice session</div>
+                        <span class="live-pill">LEARNING MODE</span>
+                    </div>
+
+                    <div class="progress-label">
+                        <strong>Clinical knowledge</strong>
+                        <span>Sample progress</span>
+                    </div>
+
+                    <div class="progress-track" aria-label="Illustrative progress indicator">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <div class="sample-question">
+                        <span class="sample-tag">Sample question · 01</span>
+
+                        <h3>
+                            Which action is most important when a nurse
+                            administers medication to a patient?
+                        </h3>
+
+                        <div class="sample-option">
+                            <span class="option-letter">A</span>
+                            Review the patient's identification.
+                        </div>
+
+                        <div class="sample-option active">
+                            <span class="option-letter">B</span>
+                            Verify the medication and prescribed dose.
+                        </div>
+
+                        <div class="sample-option">
+                            <span class="option-letter">C</span>
+                            Complete the documentation beforehand.
+                        </div>
+
+                        <div class="sample-option">
+                            <span class="option-letter">D</span>
+                            Ask another patient about the medication.
+                        </div>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span>Illustrative example, not a live assessment</span>
+                        <span class="mini-button">Keep practising →</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-note">
+                    <div class="floating-icon" aria-hidden="true">✓</div>
+                    <div>
+                        <strong>Keep improving</strong>
+                        <small>One question at a time</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" aria-label="Learning benefits">
+        <div class="container benefits-grid">
+
+            <div class="benefit">
+                <div class="benefit-icon" aria-hidden="true">✎</div>
+                <div>
+                    <strong>Practice questions</strong>
+                    <small>Put your knowledge to the test</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon" aria-hidden="true">◷</div>
+                <div>
+                    <strong>Exam preparation</strong>
+                    <small>Build confidence through practice</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon" aria-hidden="true">↗</div>
+                <div>
+                    <strong>Personal progress</strong>
+                    <small>Keep moving towards your goals</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section" id="features">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-kicker">Made for your learning journey</div>
+                <h2>Everything you need to practise smarter</h2>
+                <p>
+                    Turn study time into meaningful practice with tools
+                    designed around your nursing education.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">✎</div>
+                    <h3>Interactive practice</h3>
+                    <p>
+                        Work through nursing questions and review feedback
+                        to help identify areas where you need more practice.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">◷</div>
+                    <h3>Exam readiness</h3>
+                    <p>
+                        Build familiarity with assessment questions and
+                        strengthen your approach to examination preparation.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">↗</div>
+                    <h3>Learn from feedback</h3>
+                    <p>
+                        Review answers and available rationales to understand
+                        the reasoning behind nursing decisions.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-kicker">Simple by design</div>
+                <h2>Your next step starts here</h2>
+                <p>
+                    Start learning with a straightforward process that keeps
+                    your focus on developing your knowledge.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step">
+                    <div class="step-number">01</div>
+                    <h3>Create your account</h3>
+                    <p>
+                        Set up your student account to get started with
+                        your learning journey.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">02</div>
+                    <h3>Choose what to practise</h3>
+                    <p>
+                        Explore available nursing courses and work through
+                        questions at your own pace.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">03</div>
+                    <h3>Review and improve</h3>
+                    <p>
+                        Use your results and available explanations to
+                        guide your next study session.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+
+                {% if user.is_authenticated %}
+                    <h2>Ready for your next practice session?</h2>
+                    <p>
+                        Keep building your knowledge, one question and one
+                        learning session at a time.
+                    </p>
+                    <a href="/dashboard/" class="button button-white">
+                        Go to Your Dashboard →
+                    </a>
+                {% else %}
+                    <h2>Your nursing learning journey starts today.</h2>
+                    <p>
+                        Create your account and take the next step towards
+                        more confident nursing exam preparation.
+                    </p>
+                    <a href="/signup/" class="button button-white">
+                        Join EBNR Today →
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container footer-inner">
+
+        <a href="/" class="brand" aria-label="EBNR homepage">
+            <span class="brand-mark">E</span>
+            <span>
+                <span class="brand-name">EBNR</span>
+                <span class="brand-subtitle">Nursing Question Bank</span>
+            </span>
+        </a>
+
+        <p class="footer-copy">
+            © {% now "Y" %} EBNR Question Bank. All rights reserved.
+        </p>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/courses/">Courses</a>
+            <a href="/pricing/">Pricing</a>
+            {% if user.is_authenticated %}
+                <a href="/dashboard/">Dashboard</a>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/signup/">Sign Up</a>
+            {% endif %}
+        </nav>
+
+    </div>
+</footer>
+
+<script>
+    function toggleMenu(button) {
+        const navigation = document.getElementById("main-navigation");
+        const isOpen = navigation.classList.toggle("open");
+
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
+
+        button.textContent = isOpen ? "×" : "☰";
+    }
+
+    document.querySelectorAll("#main-navigation a").forEach((link) => {
+        link.addEventListener("click", () => {
+            const navigation = document.getElementById("main-navigation");
+            const button = document.querySelector(".menu-toggle");
+
+            navigation.classList.remove("open");
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-label", "Open navigation");
+            button.textContent = "☰";
+        });
+    });
+</script>
+
+</body>
+</html>

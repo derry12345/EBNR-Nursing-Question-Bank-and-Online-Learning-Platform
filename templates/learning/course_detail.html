@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.name }} | EBNR</title>
+</head>
+<body>
+
+    <a href="{% url 'learning:course_list' %}">
+        ← Back to Courses
+    </a>
+
+    <h1>{{ course.name }}</h1>
+
+    <p>{{ course.description }}</p>
+
+    <h2>Chapters</h2>
+
+    {% for chapter in chapters %}
+
+        <div>
+            <h3>{{ chapter.order }}. {{ chapter.title }}</h3>
+
+            <p>{{ chapter.description }}</p>
+
+            <ul>
+                {% for lesson in chapter.lessons.all %}
+
+                    <li>
+                        <a href="{% url 'learning:lesson_detail' lesson.id %}">
+                            {{ lesson.order }}. {{ lesson.title }}
+                        </a>
+                    </li>
+
+                {% empty %}
+
+                    <li>No lessons available.</li>
+
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No chapters available.</p>
+
+    {% endfor %}
+
+</body>
+</html>

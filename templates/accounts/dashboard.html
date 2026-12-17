@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | EBNR Question Bank</title>
+    <meta name="description" content="Access nursing courses, lessons, chapters and practice questions on EBNR Question Bank.">
+
+    <style>
+        :root {
+            --navy: #111a35;
+            --blue: #4361ee;
+            --blue-light: #eef2ff;
+            --text: #202945;
+            --muted: #74809a;
+            --border: #e8ecf4;
+            --surface: #ffffff;
+            --background: #f6f8fc;
+            --green: #15966b;
+            --shadow: 0 8px 25px rgba(20, 35, 75, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 18px;
+            color: #fff;
+            background: var(--navy);
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 32px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--blue);
+            border-radius: 13px;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #aeb9d2;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            padding: 12px 12px;
+            color: #8794b3;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: grid;
+            gap: 7px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            color: #c0c9dd;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background .2s, color .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--blue);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .support-card {
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 13px;
+            background: rgba(255,255,255,.04);
+        }
+
+        .support-card strong {
+            font-size: 13px;
+        }
+
+        .support-card p {
+            margin: 8px 0;
+            color: #b8c3da;
+            font-size: 11px;
+        }
+
+        .support-card a {
+            color: #bfcaff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .logout-link {
+            color: #ffc1c1;
+        }
+
+        .main-area {
+            margin-left: 250px;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 78px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 36px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar h2 {
+            font-size: 16px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--blue);
+            background: var(--blue-light);
+            font-weight: 800;
+        }
+
+        .user-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .menu-button {
+            display: none;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .content {
+            max-width: 1500px;
+            margin: auto;
+            padding: 32px 36px;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 32px;
+            margin-bottom: 28px;
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, #263b87, #4361ee 70%, #7085ff);
+            box-shadow: 0 12px 30px rgba(67,97,238,.15);
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: #dbe3ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .welcome h1 {
+            font-size: clamp(24px, 3vw, 34px);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            max-width: 570px;
+            color: #e4e9ff;
+            font-size: 13px;
+        }
+
+        .welcome-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 42px;
+            padding: 11px 16px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: transform .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: var(--blue);
+            background: white;
+        }
+
+        .button-ghost {
+            color: white;
+            border-color: rgba(255,255,255,.4);
+            background: transparent;
+        }
+
+        .welcome-art {
+            flex: 0 0 115px;
+            width: 115px;
+            height: 115px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 28px;
+            background: rgba(255,255,255,.12);
+            font-size: 54px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 34px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--blue-light);
+            font-size: 20px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .stat-value {
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .stat-note {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .section {
+            margin-bottom: 34px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+        }
+
+        .section-heading p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .text-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .course-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(16,26,54,.08);
+        }
+
+        .course-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .course-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--blue-light);
+            font-size: 22px;
+        }
+
+        .course-tag {
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #f0f3fa;
+            color: #69758f;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .course-card h3 {
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .course-card > p {
+            min-height: 55px;
+            margin-bottom: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .progress-info strong {
+            color: var(--text);
+            font-size: 10px;
+        }
+
+        .progress-track {
+            height: 5px;
+            margin-bottom: 17px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #edf0f7;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: var(--blue);
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 35px 20px;
+            border: 1px dashed #cbd3e4;
+            border-radius: 16px;
+            background: white;
+            text-align: center;
+        }
+
+        .empty-icon {
+            margin-bottom: 8px;
+            font-size: 32px;
+        }
+
+        .empty-state h3,
+        .empty-state h4 {
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .page-footer {
+            padding: 20px 0 5px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .mobile-overlay {
+            display: none;
+        }
+
+        @media (max-width: 1150px) {
+            .course-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .topbar {
+                padding: 16px 25px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 15;
+                background: rgba(10,18,40,.45);
+            }
+
+            .main-area {
+                margin-left: 0;
+            }
+
+            .topbar {
+                min-height: 70px;
+                padding: 12px 17px;
+            }
+
+            .menu-button {
+                display: inline-block;
+            }
+
+            .topbar-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .content {
+                padding: 20px 16px;
+            }
+
+            .welcome {
+                padding: 24px;
+            }
+
+            .welcome-art {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .user-details {
+                display: none;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .welcome-actions .button {
+                width: 100%;
+            }
+        }
+
+        .assessment-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+        .assessment-card { display:block; padding:22px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); transition:transform .2s,border-color .2s; }
+        .assessment-card:hover { transform:translateY(-3px); border-color:var(--blue); }
+        .assessment-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:17px; }
+        .assessment-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:var(--blue-light); color:var(--blue); font-size:21px; }
+        .assessment-count { color:var(--muted); font-size:12px; font-weight:700; }
+        .assessment-card h3 { font-size:16px; margin-bottom:7px; }
+        .assessment-card p { color:var(--muted); font-size:13px; min-height:42px; }
+        .assessment-link { display:inline-block; margin-top:17px; color:var(--blue); font-size:13px; font-weight:700; }
+        @media(max-width:900px) { .assessment-grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="{% url 'dashboard' %}" class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EBNR</h2>
+                <p>Question Bank</p>
+            </div>
+        </a>
+
+        <div class="nav-label">Learning</div>
+
+        <nav class="nav-list" aria-label="Main navigation">
+            <a href="{% url 'dashboard' %}" class="nav-link active">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+
+            <a href="{% url 'learning:course_list' %}" class="nav-link">
+                <span class="nav-icon">▤</span> My Courses
+            </a>
+
+            <a href="{% url 'learning:assessment_list' 'practice' %}" class="nav-link">
+                <span class="nav-icon">✎</span> Practice Questions
+            </a>
+
+            <a href="{% url 'learning:assessment_list' 'cat' %}" class="nav-link">
+                <span class="nav-icon">◷</span> Exam Preparation
+            </a>
+        </nav>
+
+        <div class="nav-label" style="margin-top: 25px;">Account</div>
+
+        <nav class="nav-list" aria-label="Account navigation">
+            <a href="{% url 'home' %}" class="nav-link">
+                <span class="nav-icon">⌂</span> Public Website
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <strong>Keep moving forward</strong>
+                <p>Build confidence through consistent nursing study and practice.</p>
+                <a href="{% url 'learning:course_list' %}">Explore courses →</a>
+            </div>
+
+            <a href="{% url 'logout' %}" class="nav-link logout-link">
+                <span class="nav-icon">↪</span> Log out
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-button" id="menuButton"
+                        type="button" aria-label="Toggle navigation"
+                        aria-controls="sidebar" aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Your learning overview</p>
+                </div>
+            </div>
+
+            <div class="user-chip">
+                <div class="avatar">
+                    {{ user.first_name|default:user.username|slice:":1"|upper }}
+                </div>
+                <div class="user-details">
+                    <div class="user-name">
+                        {{ user.first_name|default:user.username }}
+                    </div>
+                    <div class="user-role">Nursing Student</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <section class="welcome">
+                <div>
+                    <div class="eyebrow">Your learning journey</div>
+
+                    <h1>
+                        Welcome back,
+                        {{ user.first_name|default:user.username }}!
+                    </h1>
+
+                    <p>
+                        Continue developing your nursing knowledge.
+                        Explore your courses, study lessons and practise
+                        questions to prepare for your examinations.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <a href="{% url 'learning:course_list' %}"
+                           class="button button-primary">
+                            Explore Courses <span>→</span>
+                        </a>
+
+                        <a href="{% url 'learning:course_list' %}"
+                           class="button button-ghost">
+                            Start Practising
+                        </a>
+                    </div>
+                </div>
+
+                <div class="welcome-art" aria-hidden="true">🩺</div>
+            </section>
+
+            <section class="stats-grid" aria-label="Learning summary">
+                <article class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div>
+                        <div class="stat-label">Available Courses</div>
+                        <div class="stat-value">{{ courses|length }}</div>
+                        <div class="stat-note">Courses in the question bank</div>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div>
+                        <div class="stat-label">Available Chapters</div>
+                        <div class="stat-value">
+                            {{total_chapters}}
+                        </div>
+                        <div class="stat-note">Across your available courses</div>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✎</div>
+                    <div>
+                        <div class="stat-label">Practice & Revision</div>
+                        <div class="stat-value">Ready</div>
+                        <div class="stat-note">Open a course to get started</div>
+                    </div>
+                </article>
+            </section>
+
+
+            <section class="section assessment-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Assessments &amp; Practice</h2>
+                        <p>Choose an assessment category. Available question sets are updated automatically when administrators publish documents.</p>
+                    </div>
+                </div>
+                <div class="assessment-grid">
+                    {% for item in assessment_categories %}
+                        <a class="assessment-card" href="{% if item.key == 'rat' %}{% url 'learning:rat_list' %}{% else %}{% url 'learning:assessment_list' item.key %}{% endif %}">
+                            <div class="assessment-card-top">
+                                <span class="assessment-icon">{% if item.key == 'practice' %}✎{% elif item.key == 'cat' %}◷{% else %}🎯{% endif %}</span>
+                                <span class="assessment-count">{{ item.count }} questions</span>
+                            </div>
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.description }}</p>
+                            <span class="assessment-link">View available sets →</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Courses</h2>
+                        <p>Select a course to view its chapters and learning materials.</p>
+                    </div>
+
+                    <a href="{% url 'learning:course_list' %}"
+                       class="text-link">
+                        View all courses →
+                    </a>
+                </div>
+
+                <div class="course-grid">
+                    {% for course in courses %}
+                        <a href="{% url 'learning:course_detail' course.id %}"
+                           class="course-card">
+
+                            <div class="course-top">
+                                <div class="course-icon">🩺</div>
+                                <span class="course-tag">Nursing course</span>
+                            </div>
+
+                            <h3>{{ course.name }}</h3>
+
+                            <p>
+                                {{ course.description|default:"Explore chapters, lessons and practice questions for this course."|truncatewords:22 }}
+                            </p>
+
+                            <div class="progress-info">
+                                <span>Course content</span>
+                                <strong>{{ course.chapters.count }} chapters</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+
+                            <div class="course-footer">
+                                <span>Explore course</span>
+                                <span>→</span>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📚</div>
+                            <h4>No courses available yet</h4>
+                            <p>
+                                Add courses through the Django admin panel.
+                                They will appear here automatically.
+                            </p>
+                            <a href="{% url 'learning:course_list' %}"
+                               class="text-link">
+                                Open course list →
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                © {% now "Y" %} EBNR Question Bank. Learn. Practice. Improve.
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("mobileOverlay");
+
+        function closeSidebar() {
+            sidebar.classList.remove("open");
+            overlay.classList.remove("show");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = sidebar.classList.toggle("open");
+            overlay.classList.toggle("show", isOpen);
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        overlay.addEventListener("click", closeSidebar);
+
+        document.querySelectorAll(".sidebar a").forEach(function (link) {
+            link.addEventListener("click", closeSidebar);
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 760) {
+                closeSidebar();
+            }
+        });
+    })();
+</script>
+</body>
+</html>

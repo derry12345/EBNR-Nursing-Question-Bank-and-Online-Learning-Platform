@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAT Assessments | EBNR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px Arial,sans-serif}.wrap{max-width:1050px;margin:40px auto;padding:20px}.top{background:#142b4a;color:white;padding:25px;border-radius:14px}.top h1{margin:0 0 8px}.card{background:white;padding:22px;margin:18px 0;border:1px solid #e1e7ef;border-radius:12px;display:flex;justify-content:space-between;gap:20px;align-items:center}.muted{color:#64748b}.btn{background:#1764c0;color:white;padding:11px 18px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;font-weight:bold}.btn:disabled{background:#94a3b8;cursor:not-allowed}.error{background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px}@media(max-width:650px){.card{display:block}.card form{margin-top:15px}}
+</style></head><body><main class="wrap">
+<header class="top"><h1>EBNR ? Readiness Assessment Tests</h1><div>Choose an assessment to begin or resume your attempt.</div></header>
+{% if rat_error %}<p class="error">{{ rat_error }}</p>{% endif %}
+{% for item in rat_cards %}
+<section class="card"><div><h2>{{ item.document.title }}</h2><p class="muted">100 questions ? 6-hour time limit</p>
+{% if item.active %}<p>Attempt in progress. You can resume it.</p>
+{% elif item.cooldown_remaining %}<p class="muted">Retake available in {{ item.cooldown_remaining }} seconds.</p>
+{% elif item.latest %}<p class="muted">Previous attempt: {{ item.latest.percentage }}% ? {% if item.latest.passed %}Passed{% else %}Not passed{% endif %}</p>
+{% else %}<p class="muted">No previous attempt.</p>{% endif %}</div>
+<form method="post" action="{% url 'learning:rat_start' item.document.id %}">{% csrf_token %}
+<button class="btn" {% if item.cooldown_remaining %}disabled{% endif %}>{% if item.active %}Resume RAT{% else %}Start RAT{% endif %}</button></form></section>
+{% empty %}<section class="card">No eligible RAT assessments are currently available.</section>{% endfor %}
+<p><a href="{% url 'learning:rat_history' %}">View assessment history</a></p>
+</main></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ category_label }} | EBNR Question Bank</title>
+<style>
+:root{--navy:#111a35;--blue:#4361ee;--muted:#74809a;--border:#e8ecf4;--bg:#f6f8fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#202945;font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6}.top{background:white;border-bottom:1px solid var(--border);padding:18px max(22px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;color:var(--navy);text-decoration:none}.top a:last-child{color:var(--blue);text-decoration:none;font-weight:700}.wrap{max-width:1100px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}h1{margin:5px 0;font-size:32px}.intro{color:var(--muted);margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 8px 25px rgba(20,35,75,.04)}.card:hover{border-color:var(--blue);transform:translateY(-2px)}.card h2{font-size:19px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.count{display:inline-block;margin-top:15px;color:var(--blue);font-weight:800;font-size:13px}.empty{background:white;border:1px dashed #cbd3e3;border-radius:16px;padding:30px;color:var(--muted)}
+</style></head>
+<body><header class="top"><a class="brand" href="{% url 'dashboard' %}">EBNR Question Bank</a><a href="{% url 'dashboard' %}">← Student Dashboard</a></header>
+<main class="wrap"><p class="eyebrow">Assessment library</p><h1>{{ category_label }}</h1><p class="intro">Select a chapter to open its available question set.</p>
+<div class="grid">{% for chapter in chapters %}<a class="card" href="{% url 'learning:chapter_practice' chapter.id %}?category={{ category }}"><h2>{{ chapter.title }}</h2><div class="muted">{{ chapter.course.name }}</div><span class="count">{{ chapter.question_count }} questions · Start →</span></a>{% empty %}<div class="empty"><strong>No question sets published yet.</strong><br>When an administrator uploads and imports documents into this category, the available sets will appear here automatically.</div>{% endfor %}</div>
+</main></body></html>

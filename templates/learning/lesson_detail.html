@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ lesson.title }} | EBNR</title>
+</head>
+<body>
+
+    <a href="{% url 'learning:course_detail' lesson.chapter.course.id %}">
+        ← Back to Course
+    </a>
+
+    <h1>{{ lesson.title }}</h1>
+
+    <p>
+        Course: {{ lesson.chapter.course.name }}
+    </p>
+
+    <p>
+        Chapter: {{ lesson.chapter.title }}
+    </p>
+
+    <hr>
+
+    <div>
+        {{ lesson.content|linebreaks }}
+    </div>
+
+</body>
+</html>

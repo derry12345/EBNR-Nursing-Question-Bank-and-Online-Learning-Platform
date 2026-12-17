@@ -1,0 +1,65 @@
+EBNR QUESTION BANK - ADMIN IMPORT + DASHBOARD PATCH
+
+WHAT THIS PATCH ADDS
+- Question.category: practice, cat, rat. Existing questions default to practice.
+- QuestionDocument in Django admin for uploading PDF or DOCX files.
+- Duplicate-file protection using SHA-256 checksum.
+- Atomic question import: a failed batch does not leave a partial set of questions.
+- Assessment category listings on the student dashboard.
+- Category-filtered practice sessions; CAT/RAT sessions do not mix with Practice.
+- Import status, imported question count and failure details on the admin document record.
+
+BACK UP FIRST
+1. Stop runserver.
+2. Copy db.sqlite3 to db-before-assessment-import.sqlite3.
+3. Copy the whole project folder to a backup location.
+
+APPLY PATCH
+1. Extract this ZIP into the project root:
+   C:\Users\Derrick\Desktop\Folders Only\ebnr
+   Allow files to be replaced.
+2. Activate the existing virtual environment.
+3. Ensure dependencies are installed:
+   pip install Django==6.1.2 python-docx pypdf
+4. Run:
+   python manage.py check
+   python manage.py makemigrations --check --dry-run
+   python manage.py migrate
+5. If `makemigrations --check --dry-run` reports changes for Question.category or
+   QuestionDocument, STOP and send the output. Do not create a second migration.
+6. Run:
+   python manage.py check
+   python manage.py runserver
+
+ADMIN UPLOAD
+1. Sign in at /admin/ with a staff account that has add/change permission.
+2. Open Learning > Question documents > Add question document.
+3. Enter a title, choose the chapter, choose Practice/CAT/RAT, and select a
+   .docx or .pdf file.
+4. Save. The importer processes the file and records Imported or Failed status.
+5. Open the record to inspect imported_count or error_message.
+
+STUDENT DASHBOARD
+- The three assessment cards show live question totals by category.
+- Selecting a card lists chapters that have questions in that category.
+- Selecting a chapter opens a category-specific practice session.
+- Existing questions are assigned Practice by the migration default.
+
+CURRENT LIMITATIONS / IMPORTANT
+- PDF import requires selectable text. Scanned/image-only PDFs need OCR and
+  will be rejected with an explanatory error.
+- DOCX import reads paragraphs and tables in document order.
+- Question parsing relies on numbered question headings and recognizable
+  answer-key/options structure. Review each imported document's results before
+  using it for a formal assessment.
+- CAT/RAT currently function as categorized question pools and listings. Timed
+  exam sittings, attempt windows, pass marks and randomized exam papers are not
+  implemented in this patch.
+- Imported source_page values remain blank in this first patch.
+- The uploaded archive contained two PDF files with zero bytes; valid copies
+  are needed before those particular PDFs can be imported.
+
+TESTING NOTE
+Python syntax compilation passed in the patch-building environment. Django is
+not installed in that environment, so `manage.py check`, migration execution,
+and browser testing must be performed in the project's Windows virtualenv.

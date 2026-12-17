@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAT Results | EBNR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px Arial,sans-serif}.wrap{max-width:1000px;margin:35px auto;padding:18px}.hero,.review{background:white;padding:24px;margin:16px 0;border:1px solid #dce4ee;border-radius:12px}.hero{background:#142b4a;color:white}.score{font-size:38px;font-weight:bold}.review h3{margin-top:0}.correct{color:#15803d}.wrong{color:#b91c1c}.answer{background:#f1f5f9;padding:12px;border-radius:7px;white-space:pre-wrap}.btn{display:inline-block;background:#1764c0;color:white;padding:11px 17px;border-radius:7px;text-decoration:none}
+</style></head><body><main class="wrap">
+<section class="hero"><h1>RAT Results</h1><h2>{{ attempt.document.title }}</h2><div class="score">{{ attempt.percentage }}%</div><p>{{ attempt.score }} / {{ attempt.total_questions }} correct</p><h2>{% if attempt.passed %}PASSED{% else %}NOT PASSED{% endif %}</h2><p>Attempt status: {{ attempt.get_status_display|default:attempt.status }}</p>{% if not attempt.passed and attempt.cooldown_until %}<p>Retake cooldown ends: {{ attempt.cooldown_until|date:"M j, Y H:i" }}</p>{% endif %}</section>
+<h2>Question review</h2>
+{% for item in questions %}
+<section class="review"><h3>Question {{ item.question.question_number }}</h3>
+{% if item.question.case_context %}<div class="answer">{{ item.question.case_context }}</div>{% endif %}
+<p>{{ item.question.prompt }}</p>
+<p class="{% if item.correct %}correct{% else %}wrong{% endif %}"><strong>{% if item.correct %}Correct{% else %}Incorrect{% endif %}</strong></p>
+<p><strong>Your answer:</strong></p><div class="answer" style="white-space:pre-wrap;">{{ item.response_display }}</div>
+<p><strong>Correct answer:</strong></p><div class="answer" style="white-space:pre-wrap;">{{ item.correct_answer_display }}</div>
+{% if item.explanation %}<p><strong>Explanation:</strong> {{ item.explanation }}</p>{% endif %}
+</section>
+{% empty %}<p>No question review is available.</p>{% endfor %}
+<p><a class="btn" href="{% url 'learning:rat_list' %}">Back to RAT assessments</a> <a href="{% url 'learning:rat_history' %}">View history</a></p>
+</main></body></html>
